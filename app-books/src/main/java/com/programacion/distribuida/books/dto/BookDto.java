@@ -1,19 +1,25 @@
 package com.programacion.distribuida.books.dto;
 
-import lombok.Builder;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
+
+import java.util.List;
 
 @Getter
 @Setter
 @ToString
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class BookDto {
-    private String isbn;
+
+    private String isbn;  // Cambiado de Integer a String
     private String title;
-    private double price;
+    private Double price;
 
     private Integer inventorySold;
     private Integer inventorySupplied;
+
+    public List<AuthorDto> authors;  // Lista de autores asociados al libro
+
+
 }

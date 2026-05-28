@@ -1,6 +1,5 @@
 package com.programacion.distribuida.authors.db;
 
-import com.programacion.distribuida.books.db.Book;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

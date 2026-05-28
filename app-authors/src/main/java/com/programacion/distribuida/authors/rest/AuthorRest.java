@@ -1,5 +1,6 @@
 package com.programacion.distribuida.authors.rest;
 
+import com.programacion.distribuida.authors.Dtos.AuthorDto;
 import com.programacion.distribuida.authors.db.Author;
 import com.programacion.distribuida.authors.repo.AuthorRepository;
 import jakarta.inject.Inject;
@@ -16,33 +17,50 @@ import java.util.List;
 public class AuthorRest {
 
     @Inject
-    AuthorRepository authorRepository;
+    AuthorRepository authorsRepository;
 
     @Inject
-    @ConfigProperty(name = "quarkus.http.port")
-    Integer httpPort;
+    @ConfigProperty(name ="quarkus.http.port")
+    Integer httPort;
 
     @GET
-    public List<Author> getAll() {
-        return authorRepository.listAll();
+    public List<Author> getAll(){
+        return authorsRepository.listAll();
     }
 
     @GET
     @Path("/{id}")
-    public Response getById(@PathParam("id") Integer id) {
-//        var obj = authorRepository.findByIdOptional(id);
-//        if (obj.isPresent()) {
+    public Response getById(@PathParam("id") Integer id){
+//       var obj = authorsRepository.findByIdOptional(id);
+//
+//        if(obj.isPresent()){
 //            return Response.ok(obj.get()).build();
-//        } else {
+//        }else {
 //            return Response.status(Response.Status.NOT_FOUND).build();
 //        }
-
-        return authorRepository.findByIdOptional(id)
+        return authorsRepository.findByIdOptional(id)
                 .map(it -> {
-                    it.setName(it.getName() + " - " + httpPort);
+                    it.setName(it.getName() + " " + httPort);
                     return it;
                 })
-                .map(Response::ok).orElse(Response.status(Response.Status.NOT_FOUND)).build();
+                .map(Response::ok)
+                .orElse(Response.status(Response.Status.NOT_FOUND))
+                .build();
+
     }
+
+    @GET
+    @Path("/find/{isbn}")
+    public List<AuthorDto> findByBook(@PathParam("isbn") String isbn){
+        return authorsRepository.findByBook(isbn)
+                .stream()
+                .map(it -> AuthorDto.builder()
+                        .id(it.getId())
+                        .name(it.getName())
+                        .build())
+                .toList();
+    }
+
 }
+
 

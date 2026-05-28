@@ -20,30 +20,28 @@ java {
 
 
 dependencies {
-    implementation(enforcedPlatform("io.quarkus.platform:quarkus-bom:$quarkusVersion"))
-
-    //CDI
+    implementation(enforcedPlatform("io.quarkus.platform:quarkus-bom:${quarkusVersion}"))
     implementation("io.quarkus:quarkus-arc")
-
-
-    //REST
     implementation("io.quarkus:quarkus-rest")
     implementation("io.quarkus:quarkus-rest-jsonb")
     implementation("io.quarkus:quarkus-hibernate-orm")
     implementation("io.quarkus:quarkus-hibernate-orm-panache")
-    implementation("io.quarkus:quarkus-jdbc-postgresql")
-
-    //FLYWAY
-    implementation("io.quarkus:quarkus-flyway:3.35.2")
-    runtimeOnly("org.flywaydb:flyway-database-postgresql:12.5.0")
-
-    //MODULOS
-    implementation(project(":app-books"))
-
-    //Model Mapper
     implementation("org.modelmapper:modelmapper:3.2.6")
+    implementation("io.quarkus:quarkus-jdbc-postgresql")
+    implementation("io.quarkus:quarkus-smallrye-stork")
+    implementation("io.quarkus:quarkus-flyway")
+    // Removidas las versiones explícitas de REST Client
+    // servicesDiscovery
+    //implementation("io.smallrye.stork:stork-service-discovery-consul:2.6.3")
+    implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+
 }
 
 tasks.test {
     useJUnitPlatform()
+}
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8"
+    options.compilerArgs.add("-parameters")
 }

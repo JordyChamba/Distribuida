@@ -13,7 +13,7 @@ import lombok.ToString;
 public class Inventory {
 
     @Id
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "book_isbn")
     @ToString.Exclude
     private Book book;
