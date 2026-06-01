@@ -40,7 +40,8 @@ dependencies {
     implementation("io.smallrye.stork:stork-service-discovery-consul")
 }
 
-tasks.test {
+
+    tasks.test {
     useJUnitPlatform()
 }
 
