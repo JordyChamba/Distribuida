@@ -4,15 +4,33 @@ server:
 spring:
   application:
     name: app-customers
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/books20262026
+    username: postgres
+    password: labcom,2015
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+
   cloud:
     consul:
       host: localhost
       port: 8500
       discovery:
         service-name: app-customers
+        health-check-path: /actuator/health
         tags:
           - framework=springboot-4.0.6
           - traefik.enable=true
           - traefik.http.routers.router-app-customers.rule=PathPrefix(`/app-customers`)
           - traefik.http.routers.router-app-customers.middlewares=middleware-customers@consulcatalog
           - traefik.http.middlewares.middleware-customers.stripprefix.prefixes=/app-customers
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

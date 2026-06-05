@@ -28,6 +28,9 @@ ENV LANGUAGE='en_US:en'
 RUN mkdir /app
 WORKDIR /app
 
+# RUN apk update
+# RUN apk add
+
 COPY build/quarkus-app/lib/ ./lib
 COPY build/quarkus-app/quarkus/ ./quarkus
 COPY build/quarkus-app/app/ ./app
