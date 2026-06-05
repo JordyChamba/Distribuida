@@ -1,0 +1,36 @@
+#              CREAR IMAGEN DOCKER
+#               AUTHORS
+# C:\Users\fing.labcom\Music\Distribuida\app-authors>
+# docker build -f src/main/docker/Dockerfile.jvm -t app-authors .
+#
+# docker build -f src/main/docker/Dockerfile.jvm -t jpchamba/app-authors .
+#
+# docker login
+#
+# docker push jpchamba/app-authors
+#
+#              BOOKS
+# C:\Users\fing.labcom\Music\Distribuida\app-books>
+# docker build -f src/main/docker/Dockerfile.jvm -t app-books .
+#
+# docker build -f src/main/docker/Dockerfile.jvm -t jpchamba/app-books .
+#
+# docker login
+#
+# docker push jpchamba/app-books
+#
+# docker logout
+
+FROM docker.io/eclipse-temurin:25.0.3_9-jre-alpine
+
+ENV LANGUAGE='en_US:en'
+
+RUN mkdir /app
+WORKDIR /app
+
+COPY build/quarkus-app/lib/ ./lib
+COPY build/quarkus-app/quarkus/ ./quarkus
+COPY build/quarkus-app/app/ ./app
+COPY build/quarkus-app/quarkus-run.jar app.jar
+
+CMD ["java", "-jar", "app.jar"]
