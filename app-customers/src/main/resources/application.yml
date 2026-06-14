@@ -1,6 +1,9 @@
 server:
   port: 8090
 
+discovery:
+  health-check-path: /actuator/health
+
 spring:
   application:
     name: app-customers
@@ -9,7 +12,7 @@ spring:
     # Cambia localhost por la IP de la VM de PostgreSQL si corre en otra máquina
     url: jdbc:postgresql://localhost:5432/books20262026
     username: postgres
-    password: labcom,2015
+    password: root
     driver-class-name: org.postgresql.Driver
 
   jpa:
