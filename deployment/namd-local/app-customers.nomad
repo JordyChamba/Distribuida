@@ -25,7 +25,7 @@ job "book-store" {
           "-Xms128m",
 
           # Conexión certificada a la Base de Datos (.30)
-          "-Dspring.datasource.url=jdbc:postgresql://192.168.73.30:5432/books20262026",
+          "-Dspring.datasource.url=jdbc:postgresql://192.168.43.30:5432/books20262026",
           "-Dspring.datasource.username=postgres",
           "-Dspring.datasource.password=postgres",
 
@@ -36,7 +36,7 @@ job "book-store" {
           # HABILITAMOS CONSUL DESDE JAVA (Spring se encarga de registrarse en la IP .20)
           "-Dspring.cloud.consul.enabled=true",
           "-Dspring.cloud.consul.discovery.enabled=true",
-          "-Dspring.cloud.consul.host=192.168.73.20",
+          "-Dspring.cloud.consul.host=192.168.43.20",
           "-Dspring.cloud.consul.port=8500",
 
           # LE DECIMOS A SPRING CLOUD CONSUL EXACTAMENTE QUÉ PUERTO USAR
