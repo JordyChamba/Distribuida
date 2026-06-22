@@ -22,11 +22,15 @@ extra["springCloudVersion"] = "2025.1.0"
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    implementation("org.springframework.boot:spring-boot-starter-actuator")
-    implementation("org.springframework.cloud:spring-cloud-starter-consul-discovery")
+    // esta linea de descomenta si se usa consu
+   // implementation("org.springframework.cloud:spring-cloud-starter-consul-discovery")
     implementation("org.postgresql:postgresql")
     implementation("org.modelmapper:modelmapper:3.2.6")
+// Para exponer los endpoints de monitoreo (incluye Micrometer)
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
 
+// Para que las métricas se puedan exponer en el formato de Prometheus
+    implementation("io.micrometer:micrometer-registry-prometheus")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 }
 
