@@ -40,6 +40,8 @@ dependencies {
     implementation("io.smallrye.stork:stork-service-discovery-consul")
 
     implementation("io.quarkus:quarkus-smallrye-fault-tolerance")
+    // Telemetria
+    implementation("io.quarkus:quarkus-micrometer-registry-prometheus")
 }
 
 

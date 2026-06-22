@@ -30,11 +30,13 @@ dependencies {
     implementation("io.quarkus:quarkus-jdbc-postgresql")
     implementation("io.quarkus:quarkus-smallrye-stork")
     implementation("io.quarkus:quarkus-flyway")
-    // Removidas las versiones explícitas de REST Client
     // servicesDiscovery
     //implementation("io.smallrye.stork:stork-service-discovery-consul:2.6.3")
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
     implementation("io.quarkus:quarkus-smallrye-fault-tolerance")
+
+    // Telemetria
+    implementation("io.quarkus:quarkus-micrometer-registry-prometheus")
 }
 
 tasks.test {
