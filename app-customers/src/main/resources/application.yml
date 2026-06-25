@@ -9,12 +9,16 @@ spring:
     # Por defecto apuntamos al nombre del servicio en Docker
     url: jdbc:postgresql://db-serve:5432/books20262026
     username: postgres
-    password: root
+    password: labcom,2015
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
       ddl-auto: none
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
 
 # -------------- se comenta consul - -----------
 
@@ -36,3 +40,9 @@ management:
         include:
           - health
           - prometheus
+  prometheus:
+    metrics:
+      export:
+        # En Spring Boot 4, la exportacion de metricas a Prometheus NO esta
+        # habilitada por defecto, a diferencia de Spring Boot 3
+        enabled: true
