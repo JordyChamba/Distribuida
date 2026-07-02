@@ -1,5 +1,8 @@
 name: telemetria
 
+volumes:
+  postgres-data:
+
 networks:
   telemetria-net:
     driver: bridge
@@ -9,8 +12,8 @@ services:
     image: prom/prometheus:latest
     volumes:
       - ./configs:/etc/prometheus
-    ports:
-      - "9090:9090"
+#    ports:
+#      - "9090:9090"
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
     networks:
@@ -21,10 +24,10 @@ services:
       - customers
 
   graphana:
-    image: grafana/grafana-oss:latest
+    image: grafana/grafana
     ports:
       - "3000:3000"
-    networks:          # <--- AGREGA ESTO
+    networks:
       - telemetria-net
 
   db-serve:
@@ -34,9 +37,9 @@ services:
       POSTGRES_PASSWORD: labcom,2015
       POSTGRES_DB: books20262026
     volumes:
-      - "C:/distribuida2626/db:/var/lib/postgresql/data"
-    ports:
-      - '5431:5432'
+      - postgres-data:/var/lib/postgresql/data
+#    ports:
+#      - '5431:5432'
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -57,10 +60,9 @@ services:
       QUARKUS_DATASOURCE_PASSWORD: labcom,2015
       QUARKUS_HTTP_PORT: 8070
       QUARKUS_STORK_ENABLED: "false"
-      # Desactivar Consul para Authors
       QUARKUS_CONSUL_DISCOVERY_ENABLED: "false"
-    ports:
-      - "8070:8070"
+#    ports:
+#      - "8070:8070"
     expose:
       - "8070"
     networks:
@@ -80,8 +82,9 @@ services:
       QUARKUS_DATASOURCE_PASSWORD: labcom,2015
       QUARKUS_HTTP_PORT: 8080
       QUARKUS_STORK_ENABLED: "false"
-    ports:
-      - "8071:8080"
+      QUARKUS_CONSUL_DISCOVERY_ENABLED: "false"
+#    ports:
+#      - "8071:8080"
     expose:
       - "8080"
     networks:
@@ -100,8 +103,8 @@ services:
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: labcom,2015
       JAVA_TOOL_OPTIONS: "-Dserver.port=8090 -Dspring.cloud.consul.enabled=false -Dspring.cloud.consul.discovery.enabled=false"
-    ports:
-      - "8072:8090"
+#    ports:
+#      - "8072:8090"
     expose:
       - "8090"
     networks:
@@ -111,3 +114,35 @@ services:
     depends_on:
       db-serve:
         condition: service_healthy
+  proxy:
+    image: traefik:3.7.5
+    command: |
+      --api.insecure=true
+      --api.dashboard=true
+      --entryPoints.http.address=":80"
+      --entryPoints.traefik.address=":8080"
+      --entryPoints.metrics.address=":8082"
+      --providers.file.filename=/etc/traefik/dynamic.yml
+      --metrics.prometheus.entryPoint=metrics
+    ports:
+      - 8888:8080
+      - 8080:80
+    volumes:
+      - ./configs/traefik-dynamic.yml:/etc/traefik/dynamic.yml
+    networks:
+      - telemetria-net
+
+  consul:
+    image: consul:1.15.4
+    command: "agent -dev -ui -bind 0.0.0.0 -client 0.0.0.0"
+#    ports:
+#      - "8500:8500"
+
+  postgresql-exporter:
+    image: prometheuscommunity/postgres-exporter
+    environment:
+      DATA_SOURCE_NAME: postgresql://postgres:labcom%2C2015@db-serve:5432/books20262026?sslmode=disable
+    ports:
+      - "9187:9187"
+    networks:
+      - telemetria-net
