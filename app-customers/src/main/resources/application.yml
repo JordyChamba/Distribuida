@@ -6,7 +6,6 @@ spring:
     name: app-customers
 
   datasource:
-    # Por defecto apuntamos al nombre del servicio en Docker
     url: jdbc:postgresql://db-serve:5432/books20262026
     username: postgres
     password: labcom,2015
@@ -15,19 +14,22 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
-      dialect: org.hibernate.dialect.PostgreSQLDialect
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
-# -------------- se comenta consul - -----------
-
-#  cloud:
-#    consul:
-#      # Desactivamos Consul por completo desde el archivo nativo
-#      enabled: false
-#      discovery:
-#        enabled: false
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: ${CONSUL_PORT:8500}
+      discovery:
+        service-name: app-customers
+        tags:
+          - framework=springboot-4.0.6
+          - traefik.enable=true
+          - traefik.http.routers.router-app-customers.rule=PathPrefix(`/app-customers`)
+          - traefik.http.routers.router-app-customers.middlewares=middleware-customers@consulcatalog
+          - traefik.http.middlewares.middleware-customers.stripprefix.prefixes=/app-customers
 
 management:
   endpoint:
