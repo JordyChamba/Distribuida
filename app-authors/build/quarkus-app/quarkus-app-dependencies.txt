@@ -45,6 +45,8 @@ io.quarkus:quarkus-arc::jar:3.35.2
 io.quarkus:quarkus-bootstrap-runner::jar:3.35.2
 io.quarkus:quarkus-caffeine::jar:3.35.2
 io.quarkus:quarkus-classloader-commons::jar:3.35.2
+io.quarkus:quarkus-container-image-jib::jar:3.35.2
+io.quarkus:quarkus-container-image::jar:3.35.2
 io.quarkus:quarkus-core::jar:3.35.2
 io.quarkus:quarkus-credentials::jar:3.35.2
 io.quarkus:quarkus-datasource-common::jar:3.35.2
@@ -60,6 +62,8 @@ io.quarkus:quarkus-hibernate-orm::jar:3.35.2
 io.quarkus:quarkus-jdbc-postgresql::jar:3.35.2
 io.quarkus:quarkus-jsonb::jar:3.35.2
 io.quarkus:quarkus-jsonp::jar:3.35.2
+io.quarkus:quarkus-kubernetes-client-internal::jar:3.35.2
+io.quarkus:quarkus-kubernetes::jar:3.35.2
 io.quarkus:quarkus-micrometer-registry-prometheus::jar:3.35.2
 io.quarkus:quarkus-micrometer::jar:3.35.2
 io.quarkus:quarkus-mutiny::jar:3.35.2

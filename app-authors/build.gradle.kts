@@ -37,6 +37,10 @@ dependencies {
 
     // Telemetria
     implementation("io.quarkus:quarkus-micrometer-registry-prometheus")
+    //Kubernetes
+    //--Kubernetes
+    implementation("io.quarkus:quarkus-kubernetes")
+    implementation("io.quarkus:quarkus-container-image-jib")
 }
 
 tasks.test {

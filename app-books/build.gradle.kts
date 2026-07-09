@@ -42,6 +42,10 @@ dependencies {
     implementation("io.quarkus:quarkus-smallrye-fault-tolerance")
     // Telemetria
     implementation("io.quarkus:quarkus-micrometer-registry-prometheus")
+    //kubernetes
+    //--Kubernetes
+    implementation("io.quarkus:quarkus-kubernetes")
+    implementation("io.quarkus:quarkus-container-image-jib")
 }
 
 
